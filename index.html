@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jams From Nowhere: why traffic stops when nothing is in the way</title>
+  <meta name="description" content="An explorable explanation of phantom traffic jams. Tap the brakes, watch a jam drive backwards, and find out how one calm driver can dissolve it.">
+  <meta property="og:title" content="Jams From Nowhere">
+  <meta property="og:description" content="Why do traffic jams appear when there's no accident? Play with 22 cars on a ring road and find out.">
+  <meta property="og:image" content="thumbnail.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%232e2b48' stroke-width='6'/><rect x='13' y='2' width='6' height='9' rx='2' fill='%23e11970'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Tilt+Warp&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="kicker">An explorable explanation</p>
+      <h1>Jams From <span>Nowhere</span></h1>
+      <p class="lede">You're stuck in stop-and-go traffic for ten minutes. Then the road clears.
+        No crash, no roadwork, no broken-down truck. <strong>So what was the jam?</strong></p>
+      <a class="btn" href="#ring">Let's find out ↓</a>
+    </div>
+    <div class="hero-ring card">
+      <div class="canvas-wrap square" id="hero-ring" role="img" aria-label="Animation: cars driving around a circular road, slowly bunching into a jam"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="chapter" id="ring">
+  <div class="chapter-head"><span class="num">1</span><h2>A strange experiment</h2></div>
+  <p>In 2008, scientists in Japan put <strong>22 cars on a circular track</strong>, 230 metres around.
+    They asked the drivers to do one simple thing: drive steadily, and keep a safe distance from the car ahead.
+    No traffic lights. No junctions. No way to get lost.</p>
+  <p>Within a few minutes, the cars were stopping and starting. A jam had appeared out of nowhere.</p>
+  <p>Below is our own version of that track. These drivers are perfect robots: they never wobble,
+    so the traffic flows smoothly forever. Cars are coloured by speed:</p>
+  <div class="legend" aria-hidden="true"><span>stopped</span><i></i><span>moving</span></div>
+
+  <div class="quiz" data-quiz>
+    <p class="quiz-q"><b>Predict first:</b> one driver taps the brakes for just over a second, then carries on.
+      What happens to the rest of the traffic?</p>
+    <div class="quiz-options">
+      <button class="opt">They slow a little, then it all goes back to normal</button>
+      <button class="opt" data-correct>A jam forms and keeps going around the track</button>
+    </div>
+    <p class="quiz-answer">Try it and see. Tap the brakes below, then wait around 20 seconds.</p>
+  </div>
+
+  <figure class="widget card">
+    <div class="canvas-wrap square" id="ring1" role="img" aria-label="Ring road with 22 cars. Click a car to make it brake."></div>
+    <figcaption>
+      <p class="hint">👆 <b>Click or tap any car</b> to make its driver brake for a moment.</p>
+      <div class="controls">
+        <button class="btn" id="ring1-tap">Tap a random car's brakes</button>
+        <button class="btn btn-ghost" id="ring1-reset">Reset</button>
+        <label class="toggle"><input type="checkbox" id="ring1-wobble"> Make drivers human (a tiny random wobble)</label>
+      </div>
+    </figcaption>
+  </figure>
+
+  <p>One brake tap of just over a second makes a jam that never goes away. Each driver behind sees the car ahead slow down
+    and brakes a bit more than they needed to. By the time the wave reaches the back of the line, cars are
+    <em>completely stopped</em>.</p>
+  <p>Now tick <b>“Make drivers human”</b> and reset. Real drivers wobble: they look at the radio, ease off the
+    pedal, drift closer and then back off. No one taps the brakes on purpose. Wait about a minute and the
+    jam appears anyway. That's what happened on the track in Japan.</p>
+</section>
+
+<section class="chapter" id="backwards">
+  <div class="chapter-head"><span class="num">2</span><h2>The jam drives backwards</h2></div>
+  <p>Here's the weird part. Every car drives <em>forwards</em>, but the jam itself slides <em>backwards</em>,
+    against the traffic. On real motorways, these waves move backwards at about 15–20 km/h, and they can
+    keep going for hours after whatever started them.</p>
+  <p>The chart next to the track draws a dot for every car's position, every moment. Time goes to the right
+    and position around the ring goes up. Smooth traffic makes neat stripes that slope upwards. Watch what the jam does.</p>
+
+  <figure class="widget card">
+    <div class="split">
+      <div class="canvas-wrap square" id="ring2" role="img" aria-label="Ring road. Click a car to follow it on the chart."></div>
+      <div class="st-box">
+        <div class="canvas-wrap tall" id="st2" role="img" aria-label="Space-time chart: each car's position over time, coloured by speed. Jams show as magenta bands that slope downward."></div>
+        <div class="axis-x">time →</div>
+        <div class="axis-y">position on the track →</div>
+      </div>
+    </div>
+    <figcaption>
+      <p class="hint">👆 <b>Click a car</b> to follow it. Its trail turns dark blue.</p>
+      <div class="controls">
+        <button class="btn" id="ring2-tap">Tap someone's brakes</button>
+        <button class="btn btn-ghost" id="ring2-reset">Reset</button>
+      </div>
+    </figcaption>
+  </figure>
+
+  <p>The <span class="tag tag-magenta">magenta bands</span> are the jam, and they slope <em>downwards</em>:
+    the jam moves back along the track as time passes. Follow one car and you'll see its trail climb steadily,
+    hit the band, crawl through it, and come out the other side. Cars move <em>through</em> the jam, like water
+    through a wave. The cars at the front of the jam leave it, and new cars join at the back, so the jam
+    itself sits still or drifts backwards.</p>
+</section>
+
+<section class="chapter" id="ripple">
+  <div class="chapter-head"><span class="num">3</span><h2>The jam outlives its cause</h2></div>
+  <p>Why doesn't it heal? Let's zoom in. Here are ten cars crawling through busy city traffic at about 18 km/h.
+    <b>You're driving the car at the front.</b></p>
+  <p>Hold the brake for a second or two, then let go. Watch the speed lines below: your line is
+    <span class="tag tag-magenta">magenta</span>, and the <b>thick dark line</b> is car 10, at the back.</p>
+
+  <figure class="widget card">
+    <div class="canvas-wrap wide" id="line3" role="img" aria-label="Ten cars in a line on a straight road. You drive the front car."></div>
+    <div class="canvas-wrap chart" id="chart3" role="img" aria-label="Speed of each car over the last 30 seconds."></div>
+    <figcaption>
+      <div class="controls">
+        <button class="btn btn-big" id="line3-brake" aria-pressed="false">Hold to brake</button>
+        <button class="btn btn-ghost" id="line3-reset">Reset</button>
+      </div>
+      <p class="readout" id="line3-readout" aria-live="polite">Waiting for you to brake…</p>
+    </figcaption>
+  </figure>
+
+  <p>You stop for a moment and you're quickly back up to speed. But every driver behind you
+    <b>reacts to the car in front of them, not to you</b>. Each one brakes a bit later and a bit harder
+    than the one before, then speeds up slowly. The stop gets passed back down the line like a bad rumour,
+    and the last car is still stuck long after you've driven away.</p>
+
+  <div class="card explain">
+    <h3>How our robot drivers think</h3>
+    <p>Every car here uses the <b>Intelligent Driver Model</b>, a set of rules traffic scientists use to
+      copy how people drive. Each driver checks three things, many times a second:</p>
+    <ol>
+      <li><b>“Am I going as fast as I'd like?”</b> If not, speed up, gently.</li>
+      <li><b>“Is the gap ahead big enough?”</b> They want about a <b>1-second gap</b> to the car ahead,
+        plus 2 metres. Too close, and they brake.</li>
+      <li><b>“Am I closing in fast?”</b> If the car ahead is much slower, brake <em>harder</em>.</li>
+    </ol>
+    <p class="formula">acceleration = a · [ 1 − (v / v₀)⁴ − (s* / s)² ]</p>
+    <p class="small">v = your speed, v₀ = speed you'd like, s = gap ahead, s* = gap you want. Rule 3 is the trouble:
+      drivers can brake hard but only speed up gently, so slowing down spreads faster than speeding up.</p>
+  </div>
+</section>
+
+<section class="chapter" id="tipping">
+  <div class="chapter-head"><span class="num">4</span><h2>The tipping point</h2></div>
+  <p>Some roads jam and some don't. What decides it? Let's run experiments. This track starts with 22 human
+    drivers who keep a 1-second gap, the same as before.</p>
+
+  <div class="quiz" data-quiz>
+    <p class="quiz-q"><b>Predict:</b> we squeeze <em>more</em> cars onto the same track.
+      What happens to the number of cars that get past a point each hour?</p>
+    <div class="quiz-options">
+      <button class="opt">More cars per hour: more cars, more traffic</button>
+      <button class="opt">About the same</button>
+      <button class="opt" data-correct>Fewer cars per hour</button>
+    </div>
+    <p class="quiz-answer">Fewer! Past a certain point, extra cars make everyone so slow that fewer get through
+      in total. Drag the <b>Cars</b> slider to check, then press <b>Run the experiment</b>.</p>
+  </div>
+
+  <figure class="widget card">
+    <div class="split">
+      <div class="canvas-wrap square" id="ring4" role="img" aria-label="Ring road whose settings you can change with the sliders."></div>
+      <div class="side">
+        <label class="slider"><span>Cars on the track <output id="n4-out">22</output></span>
+          <input type="range" id="n4" min="6" max="36" step="1" value="22"></label>
+        <label class="slider"><span>Gap drivers keep <output id="t4-out">1.0 s</output></span>
+          <input type="range" id="t4" min="0.6" max="2.6" step="0.1" value="1.0"></label>
+        <label class="slider"><span>Driver wobble <output id="w4-out">medium</output></span>
+          <input type="range" id="w4" min="0" max="0.6" step="0.05" value="0.3"></label>
+        <div class="stats">
+          <div class="stat"><b id="s4-speed">–</b><span>km/h average</span></div>
+          <div class="stat"><b id="s4-flow">–</b><span>cars / hour</span></div>
+          <div class="stat"><b id="s4-stops">–</b><span>stops / min</span></div>
+        </div>
+        <button class="btn btn-ghost" id="ring4-tap">Tap someone's brakes</button>
+      </div>
+    </div>
+    <div class="flow-box">
+      <div class="canvas-wrap chart" id="flow4" role="img" aria-label="Chart of cars per hour against cars per kilometre."></div>
+      <div class="controls">
+        <button class="btn" id="flow4-run">Run the experiment</button>
+        <span class="small" id="flow4-status">Runs 16 tracks with 4 to 34 cars, using your gap and wobble settings. The magenta dot is the track above.</span>
+      </div>
+    </div>
+  </figure>
+
+  <p>Things to try:</p>
+  <ul class="tries">
+    <li>Drop to <b>14 cars or fewer</b>. The jam melts away and everyone goes faster.</li>
+    <li>Put the cars back to 22 and raise the <b>gap to 2 seconds</b>. Same number of cars, no jam!</li>
+    <li>Run the experiment. Traffic flow climbs as cars are added, <b>peaks</b>, then <b>crashes</b>
+      once jams start. Engineers call this the <b>fundamental diagram</b> of traffic. It's why some motorways
+      use traffic lights on the on-ramps: holding a few cars back keeps the road on the good side of the peak.</li>
+  </ul>
+</section>
+
+<section class="chapter" id="you">
+  <div class="chapter-head"><span class="num">5</span><h2>Can one driver fix it?</h2></div>
+  <p>Back to 22 human drivers and a jam that's already going. This time <b>you</b> are one of the cars
+    (outlined in <span class="tag tag-magenta">magenta</span>). You keep a slightly bigger gap than everyone else,
+    and you choose how fast you'd like to go.</p>
+  <p><b>Your mission:</b> get the stops counter down to zero.</p>
+
+  <figure class="widget card">
+    <div class="split">
+      <div class="canvas-wrap square" id="ring5" role="img" aria-label="Ring road where you drive one of the cars."></div>
+      <div class="side">
+        <label class="slider slider-magenta"><span>Speed you'd like to drive <output id="u5-out">30 km/h</output></span>
+          <input type="range" id="u5" min="0" max="40" step="1" value="30"></label>
+        <div class="stats">
+          <div class="stat"><b id="s5-you">–</b><span>your km/h</span></div>
+          <div class="stat"><b id="s5-speed">–</b><span>km/h average</span></div>
+          <div class="stat"><b id="s5-stops">–</b><span>stops / min</span></div>
+        </div>
+        <p class="readout" id="s5-msg" aria-live="polite">Every car is stopping and starting. Can you smooth it out?</p>
+        <details class="hint-box"><summary>Need a hint?</summary>
+          <p>Racing to close the gap ahead just puts you into the jam faster. Look at the <b>average speed</b>
+            in the middle of the track and set your speed to roughly that. Then give it a minute.</p></details>
+        <button class="btn btn-ghost" id="ring5-reset">Reset</button>
+      </div>
+    </div>
+  </figure>
+
+  <p>If you drive at the <em>average</em> speed of the traffic, the gap in front of you grows and shrinks like a
+    spring. You slow down early and gently instead of slamming the brakes, so the drivers behind you never
+    have to stop. You soak up the wave. One patient driver can clear the whole track.</p>
+</section>
+
+<section class="chapter" id="robots">
+  <div class="chapter-head"><span class="num">6</span><h2>Calm cars</h2></div>
+  <p>In 2016, researchers in Arizona tried this for real: <b>one self-driving car among more than 20 human drivers</b>
+    on a ring track. It was programmed to drive smoothly at the average speed instead of chasing the car ahead.
+    The stop-and-go waves mostly disappeared, and the whole group used <b>up to 40% less fuel</b>.</p>
+  <p>Here our calm cars do the same (outlined in <span class="tag tag-sky">blue</span>). How many do you need?</p>
+
+  <figure class="widget card">
+    <div class="split">
+      <div class="canvas-wrap square" id="ring6" role="img" aria-label="Ring road with a chosen number of calm drivers."></div>
+      <div class="side">
+        <label class="slider slider-sky"><span>Calm drivers <output id="c6-out">0 of 22</output></span>
+          <input type="range" id="c6" min="0" max="22" step="1" value="0"></label>
+        <div class="stats">
+          <div class="stat"><b id="s6-speed">–</b><span>km/h average</span></div>
+          <div class="stat"><b id="s6-stops">–</b><span>stops / min</span></div>
+        </div>
+        <p class="readout" id="s6-msg" aria-live="polite"></p>
+        <button class="btn btn-ghost" id="ring6-reset">Reset with a jam</button>
+      </div>
+    </div>
+  </figure>
+
+  <p>Even one calm car breaks the cycle. Strangely, the average speed often goes <em>up</em> once the jam's gone, even though the calm
+    cars never hurry. Smooth and steady beats fast and jerky.</p>
+</section>
+
+<section class="chapter" id="takeaways">
+  <div class="chapter-head"><span class="num">7</span><h2>Be the calm car</h2></div>
+  <p>You don't need a self-driving car to help. Next time you're in traffic (or teaching someone to drive):</p>
+  <div class="cards">
+    <div class="card tip"><h3>Leave a gap</h3><p>Two seconds or more. The gap is a cushion that soaks up the
+      ups and downs ahead of you.</p></div>
+    <div class="card tip"><h3>Don't chase</h3><p>Racing to close a gap gets you into the jam sooner and then makes you brake hard.</p></div>
+    <div class="card tip"><h3>Ease off early</h3><p>Lift off the pedal gently when you see brake lights,
+      so the people behind you don't have to stop.</p></div>
+    <div class="card tip"><h3>Steady beats fast</h3><p>A steady crawl gets everyone home sooner than
+      stop-and-go.</p></div>
+  </div>
+  <p>Phantom jams are a reminder that a crowd can behave in ways no single person chose. No driver here
+    wanted a jam. Each one made a small, sensible-looking decision, and together they made a jam.
+    The fix is small and sensible too: a little more patience, spread across a few drivers.</p>
+
+  <div class="card sources">
+    <h3>Sources & further reading</h3>
+    <ul>
+      <li>Sugiyama et al. (2008), <a href="https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001">Traffic jams without bottlenecks: experimental evidence for the physical mechanism of the formation of a jam</a>, New Journal of Physics.</li>
+      <li>Treiber, Hennecke &amp; Helbing (2000), <a href="https://arxiv.org/abs/cond-mat/0002177">Congested traffic states in empirical observations and microscopic simulations</a>, the Intelligent Driver Model.</li>
+      <li>Stern et al. (2018), <a href="https://arxiv.org/abs/1705.01693">Dissipation of stop-and-go waves via control of autonomous vehicles: field experiments</a>.</li>
+      <li>Martin Treiber's <a href="https://traffic-simulation.de/">traffic-simulation.de</a> lets you play with on-ramps, lane changes and more.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>Made for the <a href="https://explorables.hackclub.com/">Hack Club Explorables</a> challenge.
+    All simulations run live in your browser. <a href="https://github.com/jainvishesh1811/Jams-From-Nowhere" id="source-link">Source code</a>.</p>
+</footer>
+
+</body>
+</html>
